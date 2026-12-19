@@ -13,55 +13,101 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
-    /* Reset bàsic i estètica neta sense marcs ni ombres */
+    :root {
+      --fons: #fbfaf8;
+      --paper: #ffffff;
+      --tinta: #18181b;
+      --suau: #6b6b70;
+      --tenue: #a1a1a6;
+      --linia: #e8e6e1;
+      --accent: #e0457b;
+      --degradat: linear-gradient(90deg, #ff8a3d, #f0457e 55%, #9b5cf6);
+      --radi: 10px;
+    }
     *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      padding: 2rem 1.25rem 4rem;
-      background-color: #fafafa;
-      color: #18181b;
-      font-family: 'Google Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      line-height: 1.5;
+      background: var(--fons);
+      color: var(--tinta);
+      font-family: 'Google Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    .page { max-width: 780px; margin: 0 auto; }
-    .avis-pausa { margin: 0 0 1.75rem; padding: 0.9rem 1.1rem; border-left: 4px solid #ff8a5b; background: #fff1ea; border-radius: 0 10px 10px 0; font-size: 0.95rem; }
-    .avis-pausa strong { display: block; margin-bottom: 0.15rem; }
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid #e4e4e7;
-      margin-bottom: 2.25rem;
-    }
-    .site-title { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
-    .cover-image { display: block; max-width: 100%; width: auto; height: auto; margin-bottom: 1.25rem; }
-    .cover-fallback { margin: 0 0 1.25rem; color: #71717a; font-size: 0.875rem; }
-    .controls { display: flex; align-items: center; gap: 0.75rem; }
+    a { color: inherit; }
+    .franja { height: 4px; background: var(--degradat); }
+    .pagina { max-width: 860px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Capçalera */
+    .cap { display: flex; align-items: center; gap: 0.9rem; padding: 1.4rem 0 1.2rem; }
+    .cap img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; flex: none; }
+    .cap-text { min-width: 0; }
+    .cap h1 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+    .cap p { margin: 0.1rem 0 0; font-size: 0.85rem; color: var(--suau); }
+    .cap-enllac { margin-left: auto; font-size: 0.85rem; color: var(--suau); text-decoration: none; white-space: nowrap; padding: 0.4rem 0.75rem; border-radius: 99px; border: 1px solid var(--linia); background: var(--paper); transition: border-color 0.15s, color 0.15s; }
+    .cap-enllac:hover { color: var(--tinta); border-color: #cfcbc3; }
+
+    .avis { display: flex; flex-wrap: wrap; gap: 0.1rem 0.6rem; align-items: baseline; margin: 0 0 1.5rem; padding: 0.6rem 0.9rem; border-radius: var(--radi); background: #fff4ee; color: #6b3a24; font-size: 0.85rem; }
+    .avis b { color: #b4441c; white-space: nowrap; }
+
+    /* Tira */
+    .tira-cap { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+    .tira-num { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tenue); white-space: nowrap; }
+    .tira-titol { margin: 0.15rem 0 0; font-size: clamp(1.35rem, 3.2vw, 1.85rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .marc { position: relative; background: var(--paper); border: 1px solid var(--linia); border-radius: var(--radi); padding: clamp(0.5rem, 1.6vw, 1rem); box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04), 0 12px 32px rgba(24, 24, 27, 0.06); }
+    .marc img { display: block; width: 100%; height: auto; border-radius: 4px; cursor: pointer; transition: opacity 0.25s ease; }
+    .marc img.carrega { opacity: 0; }
+    .falta { padding: 4rem 1rem; text-align: center; color: var(--suau); }
+
+    /* Controls */
+    .controls { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 1rem 0 0; }
+    .controls .mig { display: flex; align-items: center; gap: 0.5rem; }
     button {
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: #18181b;
-      background-color: #ffffff;
-      border: 1px solid #d4d4d8;
-      border-radius: 6px;
-      padding: 0.45rem 0.85rem;
-      cursor: pointer;
+      font: inherit; font-size: 0.9rem; font-weight: 500; color: var(--tinta);
+      background: var(--paper); border: 1px solid var(--linia); border-radius: 99px;
+      padding: 0.5rem 1rem; cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
     }
-    button:hover:not(:disabled) { background-color: #f4f4f5; border-color: #a1a1aa; }
+    button:hover:not(:disabled) { border-color: #cfcbc3; transform: translateY(-1px); }
     button:disabled { opacity: 0.35; cursor: default; }
-    .counter { font-size: 0.875rem; color: #52525b; min-width: 4.2rem; text-align: center; font-variant-numeric: tabular-nums; }
-    .strip-title { margin: 0 0 1.25rem; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.015em; }
-    .strip-image { display: block; max-width: 100%; width: auto; height: auto; margin: 0 auto; }
-    .missing-file { padding: 3rem 0; color: #71717a; font-size: 0.95rem; }
-    footer { margin-top: 4rem; padding-top: 1.75rem; border-top: 1px solid #e4e4e7; }
-    .copyright-image { display: block; max-width: 100%; width: auto; height: auto; }
-    .license-fallback { color: #52525b; font-size: 0.85rem; line-height: 1.6; }
-    .license-fallback p { margin: 0 0 0.6rem; }
-    .license-fallback p:last-child { margin-bottom: 0; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .primari { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+    .primari:hover:not(:disabled) { background: #2d2d31; border-color: #2d2d31; }
+    .comptador { font-size: 0.85rem; color: var(--suau); font-variant-numeric: tabular-nums; min-width: 3.5rem; text-align: center; }
+    .ajuda { margin: 0.6rem 0 0; text-align: center; font-size: 0.75rem; color: var(--tenue); }
+
+    /* Arxiu */
+    .arxiu { margin: 3.5rem 0 0; }
+    .arxiu h2 { margin: 0 0 0.75rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tenue); }
+    .arxiu ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; border-top: 1px solid var(--linia); }
+    .arxiu li { border-bottom: 1px solid var(--linia); }
+    .arxiu a { display: flex; gap: 0.85rem; align-items: baseline; padding: 0.6rem 0.25rem; text-decoration: none; font-size: 0.93rem; transition: color 0.15s; }
+    .arxiu a span { font-size: 0.78rem; color: var(--tenue); font-variant-numeric: tabular-nums; min-width: 1.6rem; }
+    .arxiu a:hover { color: var(--accent); }
+    .arxiu a[aria-current="true"] { font-weight: 700; }
+    .arxiu a[aria-current="true"] span { color: var(--accent); }
+
+    /* Peu */
+    footer { margin: 3.5rem 0 0; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--linia); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; font-size: 0.8rem; color: var(--suau); }
+    footer p { margin: 0 0 0.35rem; max-width: 52ch; }
+    footer s { color: var(--tenue); }
+    footer .mehillana { white-space: nowrap; }
+
+    @media (max-width: 600px) {
+      .cap-enllac { display: none; }
+      .arxiu ol { grid-template-columns: 1fr; }
+      .controls button { padding: 0.5rem 0.8rem; }
+      .ocult-mobil { display: none; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --fons: #121214; --paper: #1b1b1e; --tinta: #f2f1ee; --suau: #a3a3a8; --tenue: #75757a; --linia: #2a2a2e; }
+      .avis { background: #2a1c16; color: #f0c9b6; }
+      .avis b { color: #ff9a6b; }
+      .primari { background: #f2f1ee; color: #121214; border-color: #f2f1ee; }
+      .primari:hover:not(:disabled) { background: #ffffff; }
+      .marc img { background: #fff; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
     <meta property="og:site_name" content="mehillana" />
     <meta property="og:type" content="website" />
@@ -96,35 +142,56 @@
     </script>
 </head>
 <body>
-  <div class="page">
-    <header>
-      <div id="cover-slot" class="w-full">
-        <img id="cover-img" class="cover-image" src="./portada.png" alt="Portada de La Conferència" />
+  <div class="franja" aria-hidden="true"></div>
+  <div class="pagina">
+    <header class="cap">
+      <img src="./icon-192.png" alt="" width="46" height="46" />
+      <div class="cap-text">
+        <h1>La Conferència</h1>
+        <p>L’actualitat política desmuntada amb Etienne González</p>
       </div>
-      <h1 class="site-title">La Conferència</h1>
-      <nav class="controls" aria-label="Navegació entre tires">
-        <button id="prev-btn" type="button">Anterior</button>
-        <span id="counter" class="counter">1 / 20</span>
-        <button id="next-btn" type="button">Següent</button>
-        <button id="share-btn" type="button" title="Copia l'enllaç d'aquesta tira">Comparteix</button>
-      </nav>
+      <a class="cap-enllac" href="#arxiu">Totes les tires</a>
     </header>
 
+    <p class="avis" role="status"><b>En pausa fins a nou avís</b><span>Dibuixar cada tira té unes limitacions que ara mateix no puc assumir. Algun dia, més tires, penya!</span></p>
+
     <main>
-      <p class="avis-pausa" role="status"><strong>En pausa fins a nou avís</strong>Dibuixar cada tira té unes limitacions que ara mateix no puc assumir, així que La Conferència queda aturada. Les tires publicades es poden continuar llegint. Algun dia, més tires, penya!</p>
-      <h2 id="strip-title" class="strip-title"></h2>
-      <div id="strip-media"></div>
+      <div class="tira-cap">
+        <div>
+          <div class="tira-num" id="tira-num">Tira 1 de 1</div>
+          <h2 class="tira-titol" id="strip-title"></h2>
+        </div>
+      </div>
+      <div class="marc" id="strip-media"></div>
+
+      <nav class="controls" aria-label="Navegació entre tires">
+        <button id="prev-btn" type="button">← <span class="ocult-mobil">Anterior</span></button>
+        <div class="mig">
+          <span id="counter" class="comptador">1 / 1</span>
+          <button id="share-btn" type="button" title="Copia l'enllaç d'aquesta tira">Comparteix</button>
+        </div>
+        <button id="next-btn" type="button" class="primari"><span class="ocult-mobil">Següent</span> →</button>
+      </nav>
+      <p class="ajuda">Toca la tira o fes servir les fletxes del teclat per passar-les.</p>
+
+      <section class="arxiu" id="arxiu" aria-labelledby="arxiu-titol">
+        <h2 id="arxiu-titol">Totes les tires</h2>
+        <ol id="llista-tires"></ol>
+      </section>
     </main>
 
     <footer>
-      <div id="copyright-slot">
-        <img id="copyright-img" class="copyright-image" src="./copyright.png" alt="Copyright La Conferència" />
+      <div>
+        <p><b>2026 · Etienne «Eichi» González.</b> Tots els drets <s>llençats per la finestra</s> reservats.</p>
+        <p>Sota llicència Etiennev1Atribució-DefinitivamentAtribucióFideuà: fes el que et surti del cul amb això, però digues que ho he fet jo.</p>
+        <p>Feliç <s>lectura</s> telenotícies.</p>
       </div>
+      <a class="mehillana" href="https://mehillana.github.io/mehillana/" id="perfil">Un projecte de /mehillana ↗</a>
     </footer>
   </div>
 
   <script>
-    // Tires publicades (n'hi ha 20). Per afegir-ne una, posa el fitxer a la carpeta i afegeix-la al final.
+    // Tires publicades. Per afegir-ne una, posa el fitxer a la carpeta i afegeix-la al final de la llista.
     const FILENAMES = [
       'Ilustración.png',
       'Ilustración2.png',
@@ -171,90 +238,90 @@
       20: 'Escudella cada dia, Gemini?'
     };
 
-    // Llista de tires
-    let strips = FILENAMES.map((file, idx) => {
-      const number = idx + 1;
-      return {
-        number,
-        title: KNOWN_TITLES[number] || `Tira ${number}`,
-        src: `./${file}`,
-        filename: file
-      };
-    });
+    const strips = FILENAMES.map((file, idx) => ({
+      number: idx + 1,
+      title: KNOWN_TITLES[idx + 1] || `Tira ${idx + 1}`,
+      src: `./${file}`,
+      filename: file
+    }));
 
-    let currentIndex = 0;
+    const $ = (id) => document.getElementById(id);
+    const prevBtn = $('prev-btn'), nextBtn = $('next-btn'), shareBtn = $('share-btn');
+    const media = $('strip-media'), llista = $('llista-tires');
 
-    const prevBtn = document.getElementById('prev-btn');
-    const nextBtn = document.getElementById('next-btn');
-    const counterEl = document.getElementById('counter');
-    const titleEl = document.getElementById('strip-title');
-    const mediaEl = document.getElementById('strip-media');
+    if (/(^|\.)mehillana\.cat$/.test(location.hostname)) $('perfil').href = 'https://mehillana.cat/';
 
-    function renderStrip(index) {
-      const strip = strips[index];
-      if (!strip) return;
+    // Arxiu: llista de totes les tires, la més nova a dalt
+    llista.innerHTML = strips.slice().reverse().map((s) =>
+      `<li><a href="#tira-${s.number}" data-n="${s.number}"><span>${s.number}</span>${s.title.replace(/</g, '&lt;')}</a></li>`
+    ).join('');
 
-      titleEl.textContent = strip.title;
-      counterEl.textContent = `${index + 1} / ${strips.length}`;
-
-      // Cada tira té la seva adreça: …/laconferencia/#tira-5
-      const hash = `#tira-${strip.number}`;
-      if (location.hash !== hash) history.replaceState(null, '', hash);
-      document.title = `${strip.title} — La Conferència`;
-
-      prevBtn.disabled = index === 0;
-      nextBtn.disabled = index === strips.length - 1;
-
-      mediaEl.innerHTML = '';
-
-      const img = document.createElement('img');
-      img.className = 'strip-image';
-      img.src = strip.src;
-      img.alt = strip.title;
-
-      img.addEventListener('error', () => {
-        mediaEl.innerHTML = '';
-        const fallback = document.createElement('p');
-        fallback.className = 'missing-file';
-        fallback.textContent = strip.filename;
-        mediaEl.appendChild(fallback);
-      });
-
-      mediaEl.appendChild(img);
-    }
-
-    function goPrev() {
-      if (currentIndex > 0) {
-        currentIndex -= 1;
-        renderStrip(currentIndex);
-      }
-    }
-
-    function goNext() {
-      if (currentIndex < strips.length - 1) {
-        currentIndex += 1;
-        renderStrip(currentIndex);
-      }
-    }
-
+    // Per defecte s'obre la tira més nova; si l'adreça porta #tira-N, aquella
     function indexDeHash() {
       const m = location.hash.match(/^#tira-(\d+)$/);
       if (!m) return null;
       const i = parseInt(m[1], 10) - 1;
       return i >= 0 && i < strips.length ? i : null;
     }
+    let actual = indexDeHash() ?? strips.length - 1;
+
+    function pinta(i, desplaca) {
+      const s = strips[i];
+      actual = i;
+      $('strip-title').textContent = s.title;
+      $('tira-num').textContent = `Tira ${s.number} de ${strips.length}`;
+      $('counter').textContent = `${s.number} / ${strips.length}`;
+      document.title = `${s.title} — La Conferència`;
+      prevBtn.disabled = i === 0;
+      nextBtn.disabled = i === strips.length - 1;
+      const hash = `#tira-${s.number}`;
+      if (location.hash !== hash) history.replaceState(null, '', hash);
+
+      const img = new Image();
+      img.alt = `${s.title} (tira ${s.number} de La Conferència)`;
+      img.className = 'carrega';
+      img.onload = () => img.classList.remove('carrega');
+      img.onerror = () => { media.innerHTML = `<p class="falta">No s’ha pogut carregar ${s.filename}</p>`; };
+      img.onclick = () => { if (actual < strips.length - 1) pinta(actual + 1, true); };
+      img.src = s.src;
+      media.replaceChildren(img);
+
+      // precarrega la següent
+      if (strips[i + 1]) new Image().src = strips[i + 1].src;
+
+      llista.querySelectorAll('a').forEach((a) => a.setAttribute('aria-current', a.dataset.n == s.number ? 'true' : 'false'));
+      if (desplaca && media.getBoundingClientRect().top < 0) $('tira-num').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    prevBtn.addEventListener('click', () => actual > 0 && pinta(actual - 1, true));
+    nextBtn.addEventListener('click', () => actual < strips.length - 1 && pinta(actual + 1, true));
+    document.addEventListener('keydown', (e) => {
+      if (e.target.closest('input, textarea')) return;
+      if (e.key === 'ArrowLeft' && actual > 0) pinta(actual - 1);
+      if (e.key === 'ArrowRight' && actual < strips.length - 1) pinta(actual + 1);
+    });
     window.addEventListener('hashchange', () => {
       const i = indexDeHash();
-      if (i !== null && i !== currentIndex) { currentIndex = i; renderStrip(currentIndex); }
+      if (i !== null && i !== actual) { pinta(i); $('tira-num').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     });
 
-    const shareBtn = document.getElementById('share-btn');
+    // Lliscar amb el dit al mòbil
+    let x0 = null;
+    media.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    media.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) < 50) return;
+      if (dx < 0 && actual < strips.length - 1) pinta(actual + 1, true);
+      if (dx > 0 && actual > 0) pinta(actual - 1, true);
+    });
+
     shareBtn.addEventListener('click', async () => {
-      const strip = strips[currentIndex];
-      const url = location.href.split('#')[0] + `#tira-${strip.number}`;
+      const s = strips[actual];
+      const url = location.href.split('#')[0] + `#tira-${s.number}`;
       try {
         if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-          await navigator.share({ title: `${strip.title} — La Conferència`, url });
+          await navigator.share({ title: `${s.title} — La Conferència`, url });
           return;
         }
         await navigator.clipboard.writeText(url);
@@ -265,62 +332,7 @@
       setTimeout(() => (shareBtn.textContent = 'Comparteix'), 1800);
     });
 
-    prevBtn.addEventListener('click', goPrev);
-    nextBtn.addEventListener('click', goNext);
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft') {
-        goPrev();
-      } else if (event.key === 'ArrowRight') {
-        goNext();
-      }
-    });
-
-    // Fallback net per a portada.png si no existeix encara
-    const coverImg = document.getElementById('cover-img');
-    const coverSlot = document.getElementById('cover-slot');
-    if (coverImg && coverSlot) {
-      coverImg.addEventListener('error', () => {
-        coverSlot.innerHTML = '';
-        const p = document.createElement('p');
-        p.className = 'cover-fallback';
-        p.textContent = 'portada.png';
-        coverSlot.appendChild(p);
-      });
-    }
-
-    // Fallback net a text pla de la llicència si ./copyright.png no existeix
-    const copyrightImg = document.getElementById('copyright-img');
-    const copyrightSlot = document.getElementById('copyright-slot');
-    if (copyrightImg && copyrightSlot) {
-      copyrightImg.addEventListener('error', () => {
-        copyrightSlot.innerHTML = `
-          <div class="license-fallback">
-            <p><strong>2026 - Etienne "Eichi" González</strong></p>
-            <p>Tots els drets <span style="text-decoration: line-through;">llençats per la finestra</span> reservats.</p>
-            <p>Aquesta obra està intencionadament sota llicència <strong>Etiennev1Atribució-DefinitivamentAtribucióFideuà</strong>, que et dona el dret a fer que el que et surti del cul amb això, però dir que ho he fet jo.</p>
-            <p><strong>Feliç <span style="text-decoration: line-through;">lectura</span> telenotícies.</strong></p>
-          </div>
-        `;
-      });
-    }
-
-    // Mostra només les tires que ja estan publicades (les pròximes s'afegeixen soles
-    // quan pugis el fitxer Ilustración<N>.png, sense tocar el codi)
-    async function existeix(src) {
-      try {
-        const r = await fetch(src, { method: 'HEAD', cache: 'no-cache' });
-        return r.ok && (r.headers.get('content-type') || '').startsWith('image/');
-      } catch (e) { return false; }
-    }
-    (async () => {
-      const disponibles = await Promise.all(strips.map((s) => existeix(s.src)));
-      const n = disponibles.indexOf(false);
-      if (n > 0) strips = strips.slice(0, n);
-      const i = indexDeHash();
-      if (i !== null) currentIndex = i;
-      renderStrip(currentIndex);
-    })();
+    pinta(actual);
   </script>
 </body>
 </html>
