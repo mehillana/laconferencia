@@ -106,6 +106,7 @@
         <button id="prev-btn" type="button">Anterior</button>
         <span id="counter" class="counter">1 / 19</span>
         <button id="next-btn" type="button">Següent</button>
+        <button id="share-btn" type="button" title="Copia l'enllaç d'aquesta tira">Comparteix</button>
       </nav>
     </header>
 
@@ -185,6 +186,11 @@
       titleEl.textContent = strip.title;
       counterEl.textContent = `${index + 1} / ${strips.length}`;
 
+      // Cada tira té la seva adreça: …/laconferencia/#tira-5
+      const hash = `#tira-${strip.number}`;
+      if (location.hash !== hash) history.replaceState(null, '', hash);
+      document.title = `${strip.title} — La Conferència`;
+
       prevBtn.disabled = index === 0;
       nextBtn.disabled = index === strips.length - 1;
 
@@ -219,6 +225,34 @@
         renderStrip(currentIndex);
       }
     }
+
+    function indexDeHash() {
+      const m = location.hash.match(/^#tira-(\d+)$/);
+      if (!m) return null;
+      const i = parseInt(m[1], 10) - 1;
+      return i >= 0 && i < strips.length ? i : null;
+    }
+    window.addEventListener('hashchange', () => {
+      const i = indexDeHash();
+      if (i !== null && i !== currentIndex) { currentIndex = i; renderStrip(currentIndex); }
+    });
+
+    const shareBtn = document.getElementById('share-btn');
+    shareBtn.addEventListener('click', async () => {
+      const strip = strips[currentIndex];
+      const url = location.href.split('#')[0] + `#tira-${strip.number}`;
+      try {
+        if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+          await navigator.share({ title: `${strip.title} — La Conferència`, url });
+          return;
+        }
+        await navigator.clipboard.writeText(url);
+        shareBtn.textContent = 'Enllaç copiat!';
+      } catch (e) {
+        shareBtn.textContent = 'No s’ha pogut copiar';
+      }
+      setTimeout(() => (shareBtn.textContent = 'Comparteix'), 1800);
+    });
 
     prevBtn.addEventListener('click', goPrev);
     nextBtn.addEventListener('click', goNext);
@@ -272,6 +306,8 @@
       const disponibles = await Promise.all(strips.map((s) => existeix(s.src)));
       const n = disponibles.indexOf(false);
       if (n > 0) strips = strips.slice(0, n);
+      const i = indexDeHash();
+      if (i !== null) currentIndex = i;
       renderStrip(currentIndex);
     })();
   </script>
