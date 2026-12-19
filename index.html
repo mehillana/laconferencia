@@ -104,7 +104,7 @@
       <h1 class="site-title">La Conferència</h1>
       <nav class="controls" aria-label="Navegació entre tires">
         <button id="prev-btn" type="button">Anterior</button>
-        <span id="counter" class="counter">1 / 35</span>
+        <span id="counter" class="counter">1 / 19</span>
         <button id="next-btn" type="button">Següent</button>
       </nav>
     </header>
@@ -123,8 +123,7 @@
   </div>
 
   <script>
-    // Llista completa de noms de fitxers per a les 35 tires:
-    // 10 tires actuals + 25 pròxims còmics (Ilustración11.png .. Ilustración35.png)
+    // Tires publicades (n'hi ha 19). Per afegir-ne una, posa el fitxer a la carpeta i afegeix-la al final.
     const FILENAMES = [
       'Ilustración.png',
       'Ilustración2.png',
@@ -144,23 +143,7 @@
       'Ilustración16.png',
       'Ilustración17.png',
       'Ilustración18.png',
-      'Ilustración19.png',
-      'Ilustración20.png',
-      'Ilustración21.png',
-      'Ilustración22.png',
-      'Ilustración23.png',
-      'Ilustración24.png',
-      'Ilustración25.png',
-      'Ilustración26.png',
-      'Ilustración27.png',
-      'Ilustración28.png',
-      'Ilustración29.png',
-      'Ilustración30.png',
-      'Ilustración31.png',
-      'Ilustración32.png',
-      'Ilustración33.png',
-      'Ilustración34.png',
-      'Ilustración35.png'
+      'Ilustración19.png'
     ];
 
     const KNOWN_TITLES = {
@@ -176,7 +159,7 @@
       10: 'Nàusees'
     };
 
-    // Array de 35 tires
+    // Llista de tires
     let strips = FILENAMES.map((file, idx) => {
       const number = idx + 1;
       return {
