@@ -48,11 +48,10 @@ La pàgina (`index.html`) funciona sense dependències complexes ni servidors:
 
 ### Pròxims 25 còmics (noms de fitxers reservats a `index.html`)
 
-De la tira 11 a la tira 35, els fitxers ja estan preparats a l'array `FILENAMES` de `index.html` amb aquests noms:
-* `Ilustración11.png` a `Ilustración35.png`
+Ara mateix hi ha 32 tires publicades, de `Ilustración.png` a `Ilustración32.png`.
 
 ## Publicar noves tires
 
-1. Desa la tira nova amb el número següent: `Ilustración18.png`, `Ilustración19.png`, etc.
-2. Puja-la al repositori. La web la detecta sola i actualitza el comptador.
-3. Si vols, posa-li un títol a l'objecte `KNOWN_TITLES` dins de `index.html`.
+1. Desa la tira nova amb el número següent: `Ilustración33.png`, `Ilustración34.png`, etc. (1684 × 1191 px).
+2. Afegeix el nom del fitxer al final de la llista `FILENAMES` d'`index.html`.
+3. Posa-li un títol a l'objecte `KNOWN_TITLES`, al mateix fitxer.
