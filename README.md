@@ -8,7 +8,7 @@ Webcòmic satíric en català, amb capçalera amb `portada.png`, navegació tira
 
 > **La Conferència** — L'actualitat política desmuntada amb Etienne González. Webcòmic satíric en català amb lector tira a tira.
 
-🌐 **[laconferencia.mehillana.cat](https://laconferencia.mehillana.cat)**
+🌐 **[mehillana.github.io/laconferencia](https://mehillana.github.io/laconferencia/)**
 
 ## De què va la web
 
