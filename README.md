@@ -15,7 +15,7 @@ Webcòmic satíric en català, amb capçalera amb `portada.jpg`, navegació tira
 La pàgina (`index.html`) funciona sense dependències complexes ni servidors:
 - **Inici (`portada.jpg`)**: mostra la portada a dalt de tot, seguida del títol, els botons *Anterior* i *Següent* (i les fletxes del teclat) i el comptador de tires.
 - **Lector minimalista**: mostra el títol de la tira i la imatge sola, sense marcs ni adorns. Si un fitxer encara no s'ha pujat al repositori, mostra el nom del fitxer en text pla.
-- **Peu (`copyright.png`)**: tanca la pàgina amb la imatge de copyright i llicència *Etiennev1Atribució-DefinitivamentAtribucióFideuà* (amb text de llicència de reserva si falta la imatge).
+- **Peu (`copyright.png`)**: tanca la pàgina amb el copyright i la llicència *Creative Commons Reconeixement 4.0* (amb text de llicència de reserva si falta la imatge).
 
 ## De què va cada tira (1 a 10)
 
@@ -55,3 +55,7 @@ Ara mateix hi ha 32 tires publicades, de `Ilustración.webp` a `Ilustración32.w
 1. Desa la tira nova amb el número següent: `Ilustración33.webp`, `Ilustración34.webp`, etc. (1684 × 1191 px).
 2. Afegeix el nom del fitxer al final de la llista `FILENAMES` d'`index.html`.
 3. Posa-li un títol a l'objecte `KNOWN_TITLES`, al mateix fitxer.
+
+## Llicència
+
+Les tires, il·lustracions i textos es publiquen sota [Creative Commons Reconeixement 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.ca): pots copiar-los, compartir-los i adaptar-los, també amb finalitat comercial, sempre que en citis l'autor, Etienne González Zárate.
