@@ -48,11 +48,11 @@ La pàgina (`index.html`) funciona sense dependències complexes ni servidors:
 
 ### Pròxims 25 còmics (noms de fitxers reservats a `index.html`)
 
-Ara mateix hi ha 33 tires publicades, de `Ilustración.webp` a `Ilustración33.webp`.
+Ara mateix hi ha 34 tires publicades, de `Ilustración.webp` a `Ilustración34.webp`.
 
 ## Publicar noves tires
 
-1. Desa la tira nova amb el número següent: `Ilustración33.webp`, `Ilustración34.webp`, etc. (1684 × 1191 px).
+1. Desa la tira nova amb el número següent: `Ilustración35.webp`, `Ilustración36.webp`, etc. (1684 × 1191 px).
 2. Afegeix el nom del fitxer al final de la llista `FILENAMES` d'`index.html`.
 3. Posa-li un títol a l'objecte `KNOWN_TITLES`, al mateix fitxer.
 
