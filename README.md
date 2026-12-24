@@ -48,7 +48,7 @@ La pàgina (`index.html`) funciona sense dependències complexes ni servidors:
 
 ### Pròxims 25 còmics (noms de fitxers reservats a `index.html`)
 
-Ara mateix hi ha 32 tires publicades, de `Ilustración.webp` a `Ilustración32.webp`.
+Ara mateix hi ha 33 tires publicades, de `Ilustración.webp` a `Ilustración33.webp`.
 
 ## Publicar noves tires
 
